@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>アクセシビリティ問題のあるページ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .low-contrast {
+            color: #cccccc;
+            background-color: #ffffff;
+        }
+        .button-like {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .form-section {
+            margin: 20px 0;
+        }
+        input {
+            margin: 10px 0;
+            padding: 5px;
+        }
+        img {
+            max-width: 300px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>アクセシビリティテストサンプル（問題あり）</h1>
+    
+    <!-- 問題1: 低コントラストのテキスト -->
+    <div class="low-contrast">
+        <p>このテキストはコントラスト比が低く、読みにくいです。</p>
+    </div>
+    
+    <!-- 問題2: alt属性がない画像 -->
+    <img src="https://via.placeholder.com/300x200">
+    
+    <!-- 問題3: divをボタンとして使用（意味的に不適切） -->
+    <div class="button-like" onclick="alert('クリックされました')">
+        ボタンのように見えるdiv
+    </div>
+    
+    <!-- 問題4: ラベルのないフォーム要素 -->
+    <div class="form-section">
+        <input type="text" placeholder="名前">
+        <input type="email" placeholder="メールアドレス">
+        <input type="submit" value="送信">
+    </div>
+    
+    <!-- 問題5: 見出しレベルのスキップ -->
+    <h1>メインタイトル</h1>
+    <h3>サブタイトル（h2をスキップ）</h3>
+    
+    <!-- 問題6: リストの誤った実装 -->
+    <div>
+        <div>・項目1</div>
+        <div>・項目2</div>
+        <div>・項目3</div>
+    </div>
+    
+    <!-- 問題7: 言語属性の欠落（html要素にlang属性なし） -->
+    
+    <!-- 問題8: 重複するID -->
+    <div id="duplicate">最初の要素</div>
+    <div id="duplicate">重複したID</div>
+</body>
+</html>

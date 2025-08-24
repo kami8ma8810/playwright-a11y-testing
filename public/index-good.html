@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アクセシビリティ改善済みページ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .good-contrast {
+            color: #333333;
+            background-color: #ffffff;
+        }
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        .button:focus {
+            outline: 2px solid #005fcc;
+            outline-offset: 2px;
+        }
+        .form-section {
+            margin: 20px 0;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            margin: 5px 0;
+            padding: 5px;
+            width: 200px;
+        }
+        img {
+            max-width: 300px;
+            margin: 10px 0;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>アクセシビリティテストサンプル（改善済み）</h1>
+    </header>
+    
+    <main>
+        <!-- 改善1: 適切なコントラストのテキスト -->
+        <section class="good-contrast">
+            <p>このテキストは適切なコントラスト比を持ち、読みやすいです。</p>
+        </section>
+        
+        <!-- 改善2: alt属性付きの画像 -->
+        <img src="https://via.placeholder.com/300x200" alt="300x200ピクセルのプレースホルダー画像">
+        
+        <!-- 改善3: 適切なbutton要素の使用 -->
+        <button class="button" type="button" onclick="alert('クリックされました')">
+            適切なボタン要素
+        </button>
+        
+        <!-- 改善4: ラベル付きのフォーム要素 -->
+        <form class="form-section">
+            <label for="name">名前:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">メールアドレス:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <button type="submit">送信</button>
+        </form>
+        
+        <!-- 改善5: 適切な見出しレベル -->
+        <section>
+            <h2>セクションタイトル</h2>
+            <h3>サブセクションタイトル</h3>
+        </section>
+        
+        <!-- 改善6: 適切なリスト要素の使用 -->
+        <ul>
+            <li>項目1</li>
+            <li>項目2</li>
+            <li>項目3</li>
+        </ul>
+        
+        <!-- 改善7: ユニークなID -->
+        <div id="unique1">最初の要素</div>
+        <div id="unique2">二番目の要素</div>
+    </main>
+    
+    <footer>
+        <p>© 2024 アクセシビリティテストサンプル</p>
+    </footer>
+</body>
+</html>
