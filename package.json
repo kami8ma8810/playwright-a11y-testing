@@ -1,0 +1,29 @@
+{
+  "name": "playwright-a11y-testing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "serve": "http-server public -p 3000",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kami8ma8810/playwright-a11y-testing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kami8ma8810/playwright-a11y-testing/issues"
+  },
+  "homepage": "https://github.com/kami8ma8810/playwright-a11y-testing#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.55.0",
+    "http-server": "^14.1.1"
+  }
+}
