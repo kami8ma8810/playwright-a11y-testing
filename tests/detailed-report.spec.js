@@ -1,60 +1,72 @@
+// Playwrightのテスト機能をインポート
 const { test, expect } = require('@playwright/test');
+// axe-coreのPlaywright用ビルダー
 const AxeBuilder = require('@axe-core/playwright').default;
+// Node.jsのファイルシステムモジュール（ファイル読み書き用）
 const fs = require('fs');
+// Node.jsのパス操作モジュール（ファイルパスの結合や操作用）
 const path = require('path');
 
 test.describe('詳細レポート生成テスト', () => {
   test('違反の詳細レポートを生成', async ({ page }) => {
+    // 問題のあるページに移動
     await page.goto('http://localhost:3000/index-bad.html');
     
+    // アクセシビリティスキャンを実行
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
     
-    // レポート用のデータを整形
+    // レポート用のデータ構造を作成
     const report = {
-      url: page.url(),
-      timestamp: new Date().toISOString(),
-      violationSummary: {
+      url: page.url(),  // 現在のページURL
+      timestamp: new Date().toISOString(),  // テスト実行日時（ISO形式）
+      violationSummary: {  // 違反の概要統計
         total: accessibilityScanResults.violations.length,
-        critical: 0,
-        serious: 0,
-        moderate: 0,
-        minor: 0
+        critical: 0,  // 重大度：致命的
+        serious: 0,   // 重大度：深刻
+        moderate: 0,  // 重大度：中程度
+        minor: 0      // 重大度：軽微
       },
-      violations: []
+      violations: []  // 違反の詳細リスト
     };
     
-    // 違反を影響度別に分類
+    // 各違反を処理し、影響度別にカウント
     accessibilityScanResults.violations.forEach(violation => {
+      // 影響度別のカウンタをインクリメント
       report.violationSummary[violation.impact]++;
       
+      // 違反の詳細情報を構造化して追加
       report.violations.push({
-        id: violation.id,
-        impact: violation.impact,
-        description: violation.description,
-        help: violation.help,
-        helpUrl: violation.helpUrl,
-        tags: violation.tags,
-        nodes: violation.nodes.map(node => ({
-          html: node.html,
-          target: node.target,
-          failureSummary: node.failureSummary
+        id: violation.id,                    // 違反のID（例：'color-contrast'）
+        impact: violation.impact,            // 影響度
+        description: violation.description,  // 違反の説明
+        help: violation.help,                // 修正方法の簡潔な説明
+        helpUrl: violation.helpUrl,          // 詳細情報へのURL
+        tags: violation.tags,                // 関連するタグ（WCAG基準など）
+        nodes: violation.nodes.map(node => ({  // 違反が見つかった要素
+          html: node.html,                     // 要素のHTML
+          target: node.target,                 // CSSセレクタ
+          failureSummary: node.failureSummary  // 失敗理由の要約
         }))
       });
     });
     
-    // レポートディレクトリを作成
+    // レポート保存用ディレクトリを作成
+    // __dirname: 現在のファイルのディレクトリパス
+    // path.join: OSに依存しないパス結合
     const reportDir = path.join(__dirname, '..', 'reports');
+    // ディレクトリが存在しない場合のみ作成
     if (!fs.existsSync(reportDir)) {
       fs.mkdirSync(reportDir);
     }
     
-    // JSONレポートを保存
+    // JSONレポートをファイルに保存
     const reportPath = path.join(reportDir, 'accessibility-report.json');
+    // JSON.stringify の第3引数(2)でインデントを指定（読みやすさのため）
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
     
-    // HTMLレポートを生成
+    // HTMLレポートを生成してファイルに保存
     const htmlReport = generateHtmlReport(report);
     const htmlReportPath = path.join(reportDir, 'accessibility-report.html');
     fs.writeFileSync(htmlReportPath, htmlReport);
@@ -62,16 +74,19 @@ test.describe('詳細レポート生成テスト', () => {
     console.log(`レポートを生成しました: ${reportPath}`);
     console.log(`HTMLレポート: ${htmlReportPath}`);
     
-    // スクリーンショットも保存
+    // ページ全体のスクリーンショットを保存
+    // Playwrightのscreenshot機能を使用
     await page.screenshot({ 
       path: path.join(reportDir, 'page-screenshot.png'),
-      fullPage: true 
+      fullPage: true  // ページ全体をキャプチャ（スクロール領域含む）
     });
     
     expect(accessibilityScanResults.violations.length).toBeGreaterThan(0);
   });
 });
 
+// HTMLレポートを生成する関数
+// JavaScriptのテンプレートリテラル（``）を使用してHTML文字列を生成
 function generateHtmlReport(report) {
   return `
 <!DOCTYPE html>
@@ -138,7 +153,10 @@ function generateHtmlReport(report) {
   `;
 }
 
+// HTMLの特殊文字をエスケープする関数
+// XSS（クロスサイトスクリプティング）攻撃を防ぐため
 function escapeHtml(text) {
+  // エスケープが必要な文字とその置換文字の対応表
   const map = {
     '&': '&amp;',
     '<': '&lt;',
